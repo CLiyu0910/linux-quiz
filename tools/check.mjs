@@ -22,6 +22,7 @@ export function check(file = homepage) {
     const id = q.id;
     assert(id && !ids.has(id), '题号为空或重复 ' + id);
     ids.add(id);
+    assert(['basic','use'].includes(q.level), '缺少基础或应用分类 ' + id);
     assert(Object.hasOwn(counts, q.t) && q.q?.trim() && q.e?.trim(), '缺少题干、题型或解析 ' + id);
     counts[q.t]++;
     if (['s','m','j'].includes(q.t)) {
@@ -36,6 +37,10 @@ export function check(file = homepage) {
   }
   for (const [type, min] of Object.entries({s:20,m:10,j:10,f:5,b:4})) {
     assert(counts[type] >= min, '无法生成模拟试卷，题型 ' + type + ' 数量不足');
+    const use = {s:4,m:2,j:1,f:1,b:1}[type];
+    const available = bank.filter(q=>q.t===type&&q.level==='use').length;
+    assert(available >= use && counts[type]-available >= min-use,
+      '无法按基础 80 分、应用 20 分组卷，题型 ' + type);
   }
   console.log('题库检查通过，共 ' + bank.length + ' 题。');
   return bank;
