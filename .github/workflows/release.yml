@@ -1,0 +1,48 @@
+name: 发布离线题库
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - public/index.html
+      - .github/workflows/release.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: linux-quiz-release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    if: github.repository == 'CLiyu0910/linux-quiz' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: 读取本次提交
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: 检查题库并准备独立 HTML
+        run: |
+          node tools/check.mjs
+          cp public/index.html linux-quiz.html
+
+      - name: 发布带有固定文件名的正式版本
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          # 避免重跑旧任务时把下载链接切回旧版题库。
+          current=$(gh api "repos/$GITHUB_REPOSITORY/contents/public/index.html?ref=main" --jq .sha)
+          if [[ "$current" != "$(git rev-parse HEAD:public/index.html)" ]]; then
+            echo "主分支已有其他版本的题库，跳过本次发布。"
+            exit 0
+          fi
+          gh release create "quiz-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" linux-quiz.html \
+            --target "$GITHUB_SHA" --latest \
+            --title "Linux 系统及应用 · 离线题库 #$GITHUB_RUN_NUMBER" \
+            --notes '下载下方的 linux-quiz.html，保存后用浏览器打开即可练习。更换文件前，建议先在「练习记录」中导出备份。'

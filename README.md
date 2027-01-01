@@ -1,23 +1,23 @@
 # Linux 系统及应用 · 期末复习题库
 
-`public/index.html` 是完整题库。只发布 `public`。账号文件、个人进度、课件和历史备份均留在本机。
+**[一键下载最新版离线题库（HTML）](https://github.com/CLiyu0910/linux-quiz/releases/latest/download/linux-quiz.html)** · [在线练习](https://linux-quiz.cliyu0910o-o.workers.dev/) · [历史版本](https://github.com/CLiyu0910/linux-quiz/releases)
 
-## 正式网址
+把 `linux-quiz.html` 保存到设备，用浏览器打开即可离线答题。下载链接始终指向最新发布的版本。已下载的文件不会自动更新，需要时点同一个链接重新下载。
 
-[打开 Linux 系统及应用题库](https://linux-quiz.cliyu0910o-o.workers.dev/)
+练习记录保存在当前浏览器中。换文件、浏览器或设备前，建议在「练习记录」中导出备份，在新版中导入。导入会替换目标页面的已有记录。
 
-## 更新
+## 维护和发布
+
+本仓库公开。请勿提交账号文件、个人进度、课件或本地备份。题库更新只需修改 `public/index.html`。
 
 本机最简单的做法是保存桌面同名 HTML 文件，双击项目根目录的 `发布桌面题库.cmd`，核对地址后输入 Y。脚本仅提交题库首页。请在网页和桌面两种修改方式中选择一种，避免旧副本覆盖新版本。
 
 1. 在 GitHub 替换 `public/index.html`，保留文件名。也可在本机修改该文件后，运行 `node tools/check.mjs` 检查题库，再提交到 `main`。
-2. Cloudflare 部署成功后，同学刷新原网址即可。始终分享正式网址，预览网址只用来测试。
+2. 题库提交到 `main` 后，Cloudflare 更新网页，GitHub Actions 同时检查并将同一份 HTML 发布至 Releases。两边分别成功后，刷新网页或用上面的固定链接下载新版即可。[查看离线版发布状态](https://github.com/CLiyu0910/linux-quiz/actions/workflows/release.yml)
 3. 本机若仍在修改桌面上的 `Linux系统及应用-期末复习题库.html`，在项目根目录用 `node tools/sync.mjs` 将它同步到发布目录，检查差异后再提交。目标文件有未提交修改时，同步会停止。
 
 ## Cloudflare 配置
 
 使用 GitHub 连接到本仓库，生产分支选 `main`，根目录为仓库根目录。Worker 名称为 `linux-quiz`，构建命令为 `node tools/check.mjs`，部署命令为 `npx wrangler deploy`。不需要数据库。
 
-## 保留做题进度
-
-首次从本地文件迁移时，在原文件的“练习记录”中导出备份，然后在网页同一位置导入。导入会替换该浏览器在此站点的已有进度。切换浏览器、设备或域名前也应先导出。日常更新保留原题号、选项原始下标和存储键，新增题使用新的稳定题号。
+日常更新保留原题号、选项原始下标和存储键，新增题使用新的稳定题号。
