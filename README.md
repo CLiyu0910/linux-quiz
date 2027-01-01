@@ -2,7 +2,13 @@
 
 `public/index.html` 是完整题库。只发布 `public`。账号文件、个人进度、课件和历史备份均留在本机。
 
+## 正式网址
+
+[打开 Linux 系统及应用题库](https://linux-quiz.cliyu0910o-o.workers.dev/)
+
 ## 更新
+
+本机最简单的做法是保存桌面同名 HTML 文件，双击项目根目录的 `发布桌面题库.cmd`，核对地址后输入 Y。脚本仅提交题库首页。请在网页和桌面两种修改方式中选择一种，避免旧副本覆盖新版本。
 
 1. 在 GitHub 替换 `public/index.html`，保留文件名。也可在本机修改该文件后，运行 `node tools/check.mjs` 检查题库，再提交到 `main`。
 2. Cloudflare 部署成功后，同学刷新原网址即可。始终分享正式网址，预览网址只用来测试。
